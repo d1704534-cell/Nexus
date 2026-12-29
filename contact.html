@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ brand }} — Contato e Orçamento{% endblock %}
+{% block description %}Solicite um orçamento para o seu site. A {{ brand }} responde rápido pelo WhatsApp.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="grid-lines"></div></div>
+  <div class="container">
+    <span class="eyebrow">Contato</span>
+    <h1>Vamos criar seu site?</h1>
+    <p>Preencha o formulário ou fale direto pelo WhatsApp. Respondemos rápido com uma proposta personalizada.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <h2>Fale com a {{ brand }}</h2>
+      <p>Estamos prontos para entender o seu projeto e indicar a melhor solução para o seu negócio.</p>
+      <ul class="contact-list">
+        <li><span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.8-.9L3 20.5l1.6-4.9a8.4 8.4 0 1 1 16.4-4.1z"/></svg></span><div><strong>WhatsApp</strong><a href="{{ wa_link }}" target="_blank" rel="noopener">{{ settings.phone_display }}</a></div></li>
+        <li><span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2.5 6.5 9.5 7 9.5-7"/></svg></span><div><strong>E-mail</strong><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></div></li>
+        <li><span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><strong>Horário</strong><span>{{ settings.hours }}</span></div></li>
+        <li><span class="ci-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><strong>Atendimento</strong><span>{{ settings.location }}</span></div></li>
+      </ul>
+    </div>
+
+    <form class="contact-form reveal" id="leadForm" action="{{ url_for('lead_submit') }}" method="post" novalidate>
+      <input type="hidden" name="source" value="formulario">
+      <div class="form-row">
+        <label for="name">Seu nome <span aria-hidden="true">*</span></label>
+        <input type="text" id="name" name="name" placeholder="Ex.: Maria Souza" required autocomplete="name" maxlength="120">
+      </div>
+      <div class="form-row">
+        <label for="phone">Telefone / WhatsApp <span aria-hidden="true">*</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="(11) 99999-9999" required autocomplete="tel" inputmode="tel" maxlength="40">
+      </div>
+      <div class="form-row">
+        <label for="site_type">Tipo de site desejado</label>
+        <select id="site_type" name="site_type">
+          <option value="">Selecione uma opção</option>
+          {% for sv in services %}<option>{{ sv.title }}</option>{% endfor %}
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="message">Descreva seu projeto</label>
+        <textarea id="message" name="message" rows="4" placeholder="Conte um pouco sobre o seu negócio e o que você precisa no site." maxlength="2000"></textarea>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit" id="leadSubmit">Enviar e falar no WhatsApp</button>
+      <p class="form-note">Ao enviar, seus dados são salvos com segurança e você é direcionado ao WhatsApp para falar com a equipe.</p>
+      <div class="form-feedback" id="leadFeedback" role="alert" hidden></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as m %}
+{% block title %}Imagens — {{ brand }}{% endblock %}
+
+{% block body %}
+<div class="adm-shell">
+  {{ m.sidebar(active) }}
+  <div class="adm-main">
+    {{ m.topbar('Banco de imagens', 'Upload de capas e capturas de tela do portfólio') }}
+    <div class="adm-content">
+      {{ m.flashes() }}
+
+      <section class="panel-card">
+        <header class="panel-head"><h2>Enviar novas imagens</h2></header>
+        <form method="post" action="{{ url_for('admin_media_upload') }}" enctype="multipart/form-data">
+          <label for="files">Selecione as imagens</label>
+          <input type="file" id="files" name="files" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" class="file-input" required>
+          <label for="alt">Texto alternativo (acessibilidade)</label>
+          <input type="text" id="alt" name="alt" maxlength="160" placeholder="Ex.: Captura de tela da home do site">
+          <button class="btn btn-primary" type="submit">Enviar imagens</button>
+        </form>
+      </section>
+
+      <section class="panel-card">
+        <header class="panel-head"><h2>Imagens enviadas ({{ media|length }})</h2></header>
+        {% if media %}
+        <div class="media-grid">
+          {% for mdi in media %}
+          <div class="media-item">
+            <img src="{{ mdi.filename }}" alt="{{ mdi.alt }}" loading="lazy">
+            <div class="media-meta">
+              <span title="{{ mdi.original_name }}">{{ mdi.original_name[:28] }}</span>
+              <form method="post" action="{{ url_for('admin_media_delete', media_id=mdi.id) }}" onsubmit="return confirm('Excluir esta imagem?');">
+                <button class="icon-btn danger" type="submit" title="Excluir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">Nenhuma imagem enviada ainda.</p>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as m %}
+{% block title %}Textos da home — {{ brand }}{% endblock %}
+
+{% block body %}
+<div class="adm-shell">
+  {{ m.sidebar(active) }}
+  <div class="adm-main">
+    {{ m.topbar('Textos da página inicial', 'Edite headlines, seções e chamadas — tudo refletido no site público') }}
+    <div class="adm-content">
+      {{ m.flashes() }}
+
+      <form method="post" enctype="multipart/form-data">
+        <section class="panel-card">
+          <header class="panel-head"><h2>Seção principal (Hero)</h2></header>
+          <div class="form-grid-2">
+            <div>
+              <label for="hero_eyebrow">Texto pequeno acima do título</label>
+              <input type="text" id="hero_eyebrow" name="hero_eyebrow" value="{{ s.hero_eyebrow }}">
+            </div>
+            <div>
+              <label for="hero_cta_primary">Botão principal</label>
+              <input type="text" id="hero_cta_primary" name="hero_cta_primary" value="{{ s.hero_cta_primary }}">
+            </div>
+          </div>
+
+          <label for="hero_title">Título principal</label>
+          <input type="text" id="hero_title" name="hero_title" value="{{ s.hero_title }}" class="input-lg">
+
+          <label for="hero_text">Texto de apresentação</label>
+          <textarea id="hero_text" name="hero_text" rows="4">{{ s.hero_text }}</textarea>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="hero_cta_secondary">Botão secundário</label>
+              <input type="text" id="hero_cta_secondary" name="hero_cta_secondary" value="{{ s.hero_cta_secondary }}">
+            </div>
+            <div>
+              <label for="hero_image">URL da imagem do hero</label>
+              <input type="text" id="hero_image" name="hero_image" value="{{ s.hero_image }}" placeholder="/static/img/hero.png">
+            </div>
+          </div>
+
+          <label for="hero_image_file">…ou envie uma imagem do hero</label>
+          <input type="file" id="hero_image_file" name="hero_image_file" accept="image/*" class="file-input">
+
+          <hr class="sep">
+          <label>Estatísticas do topo</label>
+          <div class="form-grid-3">
+            <div><small class="hint">Valor 1</small><input type="text" name="hero_stat_1_value" value="{{ s.hero_stat_1_value }}"><small class="hint">Legenda 1</small><input type="text" name="hero_stat_1_label" value="{{ s.hero_stat_1_label }}"></div>
+            <div><small class="hint">Valor 2</small><input type="text" name="hero_stat_2_value" value="{{ s.hero_stat_2_value }}"><small class="hint">Legenda 2</small><input type="text" name="hero_stat_2_label" value="{{ s.hero_stat_2_label }}"></div>
+            <div><small class="hint">Valor 3</small><input type="text" name="hero_stat_3_value" value="{{ s.hero_stat_3_value }}"><small class="hint">Legenda 3</small><input type="text" name="hero_stat_3_label" value="{{ s.hero_stat_3_label }}"></div>
+          </div>
+        </section>
+
+        <div class="form-columns">
+          <section class="panel-card">
+            <header class="panel-head"><h2>Títulos das seções</h2></header>
+            <label for="portfolio_title">Portfólio</label>
+            <input type="text" id="portfolio_title" name="portfolio_title" value="{{ s.portfolio_title }}">
+            <label for="portfolio_subtitle">Subtítulo do portfólio</label>
+            <textarea id="portfolio_subtitle" name="portfolio_subtitle" rows="2">{{ s.portfolio_subtitle }}</textarea>
+
+            <label for="services_title">Serviços</label>
+            <input type="text" id="services_title" name="services_title" value="{{ s.services_title }}">
+            <label for="services_subtitle">Subtítulo dos serviços</label>
+            <textarea id="services_subtitle" name="services_subtitle" rows="2">{{ s.services_subtitle }}</textarea>
+
+            <label for="why_title">Por que a NEXUS</label>
+            <input type="text" id="why_title" name="why_title" value="{{ s.why_title }}">
+            <label for="why_subtitle">Subtítulo</label>
+            <textarea id="why_subtitle" name="why_subtitle" rows="2">{{ s.why_subtitle }}</textarea>
+          </section>
+
+          <section class="panel-card">
+            <header class="panel-head"><h2>Processo, depoimentos e contato</h2></header>
+            <label for="process_title">Processo</label>
+            <input type="text" id="process_title" name="process_title" value="{{ s.process_title }}">
+            <label for="process_subtitle">Subtítulo</label>
+            <textarea id="process_subtitle" name="process_subtitle" rows="2">{{ s.process_subtitle }}</textarea>
+
+            <label for="testimonials_title">Depoimentos</label>
+            <input type="text" id="testimonials_title" name="testimonials_title" value="{{ s.testimonials_title }}">
+            <label for="testimonials_subtitle">Subtítulo</label>
+            <textarea id="testimonials_subtitle" name="testimonials_subtitle" rows="2">{{ s.testimonials_subtitle }}</textarea>
+
+            <label for="pricing_title">Planos</label>
+            <input type="text" id="pricing_title" name="pricing_title" value="{{ s.pricing_title }}">
+
+            <label for="contact_title">Contato</label>
+            <input type="text" id="contact_title" name="contact_title" value="{{ s.contact_title }}">
+            <label for="contact_subtitle">Subtítulo do contato</label>
+            <textarea id="contact_subtitle" name="contact_subtitle" rows="2">{{ s.contact_subtitle }}</textarea>
+
+            <label for="cta_title">Chamada final</label>
+            <input type="text" id="cta_title" name="cta_title" value="{{ s.cta_title }}">
+            <label for="cta_text">Texto da chamada final</label>
+            <textarea id="cta_text" name="cta_text" rows="2">{{ s.cta_text }}</textarea>
+            <label for="cta_button">Botão da chamada final</label>
+            <input type="text" id="cta_button" name="cta_button" value="{{ s.cta_button }}">
+
+            <label for="footer_text">Texto do rodapé</label>
+            <textarea id="footer_text" name="footer_text" rows="2">{{ s.footer_text }}</textarea>
+          </section>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit">Salvar textos</button>
+          <a class="btn btn-ghost btn-lg" href="{{ url_for('index') }}" target="_blank">Ver no site ↗</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

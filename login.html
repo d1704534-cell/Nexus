@@ -1,0 +1,48 @@
+{% extends "admin/base.html" %}
+{% block title %}Login — Painel {{ brand }}{% endblock %}
+{% block body %}
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lg)" fill-opacity=".16" stroke="url(#lg)" stroke-width="1.6"/>
+          <path d="M11 29V11l18 18V11" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+        </svg>
+      </span>
+      <h1>{{ brand }}</h1>
+      <p>Painel administrativo</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+    <form method="post" autocomplete="on">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" required autocomplete="username" placeholder="admin@nexus.com" value="{{ request.form.get('email','') }}">
+
+      <label for="password">Senha</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Entrar no painel</button>
+    </form>
+
+    <a class="login-back" href="{{ url_for('index') }}">← Voltar para o site</a>
+
+    <div class="login-demo">
+      <strong>Acesso de demonstração</strong>
+      <span>E-mail: <code>admin@nexus.com</code></span>
+      <span>Senha: <code>nexus123</code></span>
+      <small>Altere a senha antes de publicar em produção.</small>
+    </div>
+  </div>
+</div>
+{% endblock %}

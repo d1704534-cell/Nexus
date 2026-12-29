@@ -1,0 +1,70 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as m %}
+{% block title %}Planos e preços — {{ brand }}{% endblock %}
+
+{% block body %}
+<div class="adm-shell">
+  {{ m.sidebar(active) }}
+  <div class="adm-main">
+    {{ m.topbar('Planos e preços', 'Tabela de investimento exibida na página inicial') }}
+    <div class="adm-content">
+      {{ m.flashes() }}
+
+      <div class="form-columns">
+        <section class="panel-card">
+          <header class="panel-head"><h2>Planos publicados</h2></header>
+          <div class="mini-list">
+            {% for pl in plans %}
+            <div class="mini-item plan-row">
+              <div class="mini-body">
+                <strong>{{ pl.name }}</strong>
+                <span>{{ pl.price }} · {{ pl.tagline }}{% if pl.highlight %} · ⭐ destaque{% endif %}{% if not pl.published %} · oculto{% endif %}</span>
+              </div>
+              <form method="post" action="{{ url_for('admin_plan_edit', plan_id=pl.id) }}" class="plan-edit">
+                <input type="text" name="name" value="{{ pl.name }}" maxlength="120" aria-label="Nome" required>
+                <input type="text" name="tagline" value="{{ pl.tagline }}" maxlength="160" placeholder="Chamada" aria-label="Chamada">
+                <input type="text" name="price" value="{{ pl.price }}" maxlength="80" placeholder="Preço" aria-label="Preço">
+                <textarea name="features" rows="3" aria-label="Recursos (um por linha)">{{ pl.features | plan_features | join('\n') }}</textarea>
+                <input type="text" name="cta_text" value="{{ pl.cta_text }}" maxlength="80" placeholder="Texto do botão" aria-label="Botão">
+                <label class="check check-inline"><input type="checkbox" name="highlight" value="1" {{ 'checked' if pl.highlight else '' }}> ⭐</label>
+                <label class="check check-inline"><input type="checkbox" name="published" value="1" {{ 'checked' if pl.published else '' }}> 👁</label>
+                <button class="icon-btn" type="submit" title="Salvar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button>
+              </form>
+              <form method="post" action="{{ url_for('admin_plan_delete', plan_id=pl.id) }}" onsubmit="return confirm('Excluir o plano \'{{ pl.name }}\'?');">
+                <button class="icon-btn danger" type="submit" title="Excluir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></button>
+              </form>
+            </div>
+            {% else %}
+            <p class="empty">Nenhum plano cadastrado.</p>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <header class="panel-head"><h2>Novo plano</h2></header>
+          <form method="post">
+            <label for="name">Nome do plano</label>
+            <input type="text" id="name" name="name" required maxlength="120" placeholder="Ex.: Site Profissional">
+
+            <label for="tagline">Chamada curta</label>
+            <input type="text" id="tagline" name="tagline" maxlength="160" placeholder="Ex.: O mais escolhido">
+
+            <label for="price">Preço</label>
+            <input type="text" id="price" name="price" maxlength="80" placeholder="R$ 2.490">
+
+            <label for="features">Recursos inclusos (um por linha)</label>
+            <textarea id="features" name="features" rows="6" placeholder="Até 12 páginas&#10;Design responsivo&#10;SEO básico"></textarea>
+
+            <label for="cta_text">Texto do botão</label>
+            <input type="text" id="cta_text" name="cta_text" maxlength="80" value="Solicitar orçamento">
+
+            <label class="check"><input type="checkbox" name="highlight" value="1"> <span>Marcar como "Mais escolhido"</span></label>
+            <label class="check"><input type="checkbox" name="published" value="1" checked> <span>Publicar no site</span></label>
+            <button class="btn btn-primary btn-block" type="submit">Adicionar plano</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

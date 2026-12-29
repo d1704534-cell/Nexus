@@ -1,0 +1,63 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as m %}
+{% block title %}Depoimentos — {{ brand }}{% endblock %}
+
+{% block body %}
+<div class="adm-shell">
+  {{ m.sidebar(active) }}
+  <div class="adm-main">
+    {{ m.topbar('Depoimentos', 'Prova social exibida na página inicial') }}
+    <div class="adm-content">
+      {{ m.flashes() }}
+
+      <div class="form-columns">
+        <section class="panel-card">
+          <header class="panel-head"><h2>Depoimentos publicados</h2></header>
+          <div class="mini-list">
+            {% for t in testimonials %}
+            <div class="mini-item tst-row">
+              <div class="mini-body">
+                <strong>{{ t.author }}</strong>
+                <span>{{ t.role }} · {{ '★' * t.rating }} · {{ 'Publicado' if t.published else 'Oculto' }}</span>
+              </div>
+              <form method="post" action="{{ url_for('admin_testimonial_edit', t_id=t.id) }}" class="tst-edit">
+                <input type="text" name="author" value="{{ t.author }}" maxlength="120" aria-label="Autor" required>
+                <input type="text" name="role" value="{{ t.role }}" maxlength="120" placeholder="Cargo" aria-label="Cargo">
+                <textarea name="content" rows="2" maxlength="1000" aria-label="Texto" required>{{ t.content }}</textarea>
+                <input type="number" name="rating" value="{{ t.rating }}" min="1" max="5" aria-label="Nota" title="Nota">
+                <button class="icon-btn" type="submit" title="Salvar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button>
+              </form>
+              <form method="post" action="{{ url_for('admin_testimonial_delete', t_id=t.id) }}" onsubmit="return confirm('Excluir o depoimento de {{ t.author }}?');">
+                <button class="icon-btn danger" type="submit" title="Excluir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></button>
+              </form>
+            </div>
+            {% else %}
+            <p class="empty">Nenhum depoimento cadastrado.</p>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <header class="panel-head"><h2>Novo depoimento</h2></header>
+          <form method="post">
+            <label for="author">Nome do cliente</label>
+            <input type="text" id="author" name="author" required maxlength="120" placeholder="Ex.: Maria Alves">
+
+            <label for="role">Empresa / cargo</label>
+            <input type="text" id="role" name="role" maxlength="120" placeholder="Ex.: Lojista — Moda feminina">
+
+            <label for="content">Depoimento</label>
+            <textarea id="content" name="content" rows="5" required maxlength="1000" placeholder="Escreva o relato do cliente."></textarea>
+
+            <label for="rating">Nota (1 a 5)</label>
+            <input type="number" id="rating" name="rating" value="5" min="1" max="5">
+
+            <label class="check"><input type="checkbox" name="published" value="1" checked> <span>Publicar no site</span></label>
+            <button class="btn btn-primary btn-block" type="submit">Adicionar depoimento</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — {{ brand }} | Nossos Projetos{% endblock %}
+{% block description %}{{ project.description[:155] }}{% endblock %}
+
+{% block content %}
+<section class="page-hero project-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="grid-lines"></div></div>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Trilha de navegação">
+      <a href="{{ url_for('index') }}">Início</a> <span>/</span>
+      <a href="{{ url_for('projects_page') }}">Projetos</a> <span>/</span>
+      <span aria-current="page">{{ project.title }}</span>
+    </nav>
+    <span class="eyebrow">{{ project.category_name or 'Projeto' }}</span>
+    <h1>{{ project.title }}</h1>
+    {% if project.client %}<p class="project-client-lg">{{ project.client }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container project-detail-grid">
+    <div>
+      {% if project.cover_image %}
+      <div class="detail-cover reveal">
+        <img src="{{ project.cover_image }}" alt="Captura de tela principal do site {{ project.title }}" width="1000" height="700">
+      </div>
+      {% endif %}
+
+      {% if gallery %}
+      <div class="gallery-grid">
+        {% for img in gallery %}
+        <a class="gallery-item reveal" href="{{ img }}" target="_blank" rel="noopener" aria-label="Ampliar imagem do projeto {{ project.title }}">
+          <img src="{{ img }}" alt="Captura de tela do projeto {{ project.title }}" loading="lazy" width="600" height="400">
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="detail-side reveal">
+      <h2>Sobre o projeto</h2>
+      <p>{{ project.description|nl2br }}</p>
+      <dl class="detail-meta">
+        <div><dt>Cliente / Empresa</dt><dd>{{ project.client or project.title }}</dd></div>
+        <div><dt>Categoria</dt><dd>{{ project.category_name or '—' }}</dd></div>
+        <div><dt>Publicado em</dt><dd>{{ project.created_at[:10] if project.created_at else '—' }}</dd></div>
+      </dl>
+      {% if project.url %}
+      <a class="btn btn-primary btn-block" href="{{ project.url }}" target="_blank" rel="noopener">Visitar site
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+      {% endif %}
+      <a class="btn btn-ghost btn-block" href="{{ url_for('index') }}#contato" style="margin-top:10px">Quero um site assim</a>
+    </aside>
+  </div>
+
+  {% if related %}
+  <div class="container related-wrap">
+    <h2 class="related-title">Outros projetos</h2>
+    <div class="portfolio-grid">
+      {% for p in related %}
+      <article class="project-card reveal">
+        <a class="project-cover" href="{{ url_for('project_detail', project_id=p.id) }}" aria-label="Ver projeto {{ p.title }}">
+          {% if p.cover_image %}
+            <img src="{{ p.cover_image }}" alt="Captura de tela do site {{ p.title }}" loading="lazy" width="800" height="560">
+          {% else %}
+            <div class="cover-placeholder"><span>{{ p.title[:1] }}</span></div>
+          {% endif %}
+        </a>
+        <div class="project-info">
+          <span class="project-cat">{{ p.category_name or 'Projeto' }}</span>
+          <h3>{{ p.title }}</h3>
+          <p class="project-desc">{{ p.description }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

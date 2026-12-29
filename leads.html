@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as m %}
+{% block title %}Solicitações — {{ brand }}{% endblock %}
+
+{% block body %}
+<div class="adm-shell">
+  {{ m.sidebar(active) }}
+  <div class="adm-main">
+    {{ m.topbar('Solicitações', 'Leads recebidos pelo formulário do site') }}
+    <div class="adm-content">
+      {{ m.flashes() }}
+
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr><th>Recebida</th><th>Nome</th><th>Telefone</th><th>Tipo de site</th><th>Mensagem</th><th>Origem</th><th>Status</th><th class="ta-right">Ações</th></tr>
+          </thead>
+          <tbody>
+            {% for l in leads %}
+            <tr>
+              <td class="nowrap">{{ l.created_at[:16] }}</td>
+              <td><strong>{{ l.name }}</strong></td>
+              <td class="nowrap">
+                <a class="link" href="https://wa.me/{{ l.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}" target="_blank" rel="noopener">{{ l.phone }}</a>
+              </td>
+              <td>{{ l.site_type or '—' }}</td>
+              <td class="msg-cell">{{ l.message or '—' }}</td>
+              <td><span class="tag">{{ l.source }}</span></td>
+              <td>
+                <form method="post" action="{{ url_for('admin_lead_status', lead_id=l.id) }}" class="status-form">
+                  <select name="status" onchange="this.form.submit()">
+                    <option value="novo" {{ 'selected' if l.status == 'novo' else '' }}>Novo</option>
+                    <option value="em contato" {{ 'selected' if l.status == 'em contato' else '' }}>Em contato</option>
+                    <option value="orçamento enviado" {{ 'selected' if l.status == 'orçamento enviado' else '' }}>Orçamento enviado</option>
+                    <option value="fechado" {{ 'selected' if l.status == 'fechado' else '' }}>Fechado</option>
+                    <option value="descartado" {{ 'selected' if l.status == 'descartado' else '' }}>Descartado</option>
+                  </select>
+                </form>
+              </td>
+              <td class="ta-right">
+                <form method="post" action="{{ url_for('admin_lead_delete', lead_id=l.id) }}" onsubmit="return confirm('Excluir esta solicitação?');">
+                  <button class="icon-btn danger" type="submit" title="Excluir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8"><p class="empty">Nenhuma solicitação recebida ainda.</p></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as m %}
+{% block title %}Categorias — {{ brand }}{% endblock %}
+
+{% block body %}
+<div class="adm-shell">
+  {{ m.sidebar(active) }}
+  <div class="adm-main">
+    {{ m.topbar('Categorias', 'Organize o portfólio por segmentação') }}
+    <div class="adm-content">
+      {{ m.flashes() }}
+
+      <div class="form-columns">
+        <section class="panel-card">
+          <header class="panel-head"><h2>Categorias existentes</h2></header>
+          <div class="mini-list">
+            {% for c in categories %}
+            <div class="mini-item cat-row">
+              <div class="mini-body">
+                <strong>{{ c.name }}</strong>
+                <span>/{{ c.slug }} · {{ c.total }} projeto(s)</span>
+              </div>
+              <form method="post" action="{{ url_for('admin_category_edit', cat_id=c.id) }}" class="inline-edit">
+                <input type="text" name="name" value="{{ c.name }}" maxlength="100" aria-label="Nome da categoria">
+                <button class="icon-btn" type="submit" title="Salvar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button>
+              </form>
+              <form method="post" action="{{ url_for('admin_category_delete', cat_id=c.id) }}" onsubmit="return confirm('Excluir a categoria \'{{ c.name }}\'? Os projetos ficarão sem categoria.');">
+                <button class="icon-btn danger" type="submit" title="Excluir"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></button>
+              </form>
+            </div>
+            {% else %}
+            <p class="empty">Nenhuma categoria cadastrada.</p>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <header class="panel-head"><h2>Nova categoria</h2></header>
+          <form method="post">
+            <label for="name">Nome da categoria</label>
+            <input type="text" id="name" name="name" required maxlength="100" placeholder="Ex.: Clínicas e consultórios">
+            <small class="hint">O endereço público será gerado automaticamente (/projetos?cat=slug).</small>
+            <button class="btn btn-primary btn-block" type="submit">Criar categoria</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

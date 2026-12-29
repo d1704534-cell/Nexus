@@ -1,0 +1,90 @@
+{% extends "admin/base.html" %}
+{% import "admin/_macros.html" as m %}
+{% block title %}{{ 'Editar projeto' if project else 'Novo projeto' }} — {{ brand }}{% endblock %}
+
+{% block body %}
+<div class="adm-shell">
+  {{ m.sidebar(active) }}
+  <div class="adm-main">
+    {{ m.topbar('Editar projeto' if project else 'Novo projeto', 'Preencha os dados que aparecerão no portfólio') }}
+    <div class="adm-content">
+      {{ m.flashes() }}
+
+      <form method="post" enctype="multipart/form-data" class="adm-form" id="projectForm">
+        <div class="form-columns">
+          <section class="panel-card">
+            <header class="panel-head"><h2>Informações do projeto</h2></header>
+
+            <label for="title">Nome do projeto <span class="req">*</span></label>
+            <input type="text" id="title" name="title" required maxlength="160" placeholder="Ex.: Aroma & Brasa" value="{{ project.title if project else '' }}">
+
+            <label for="client">Nome do cliente / empresa</label>
+            <input type="text" id="client" name="client" maxlength="160" placeholder="Ex.: Aroma & Brasa Restaurante" value="{{ project.client if project else '' }}">
+
+            <label for="description">Descrição do projeto</label>
+            <textarea id="description" name="description" rows="6" maxlength="4000" placeholder="Explique o que foi feito, o segmento e os resultados.">{{ project.description if project else '' }}</textarea>
+
+            <label for="category_id">Categoria</label>
+            <select id="category_id" name="category_id">
+              <option value="">Sem categoria</option>
+              {% for c in categories %}
+              <option value="{{ c.id }}" {{ 'selected' if project and project.category_id == c.id else '' }}>{{ c.name }}</option>
+              {% endfor %}
+            </select>
+
+            <label for="url">Link do site publicado</label>
+            <input type="text" id="url" name="url" maxlength="400" placeholder="https://www.seusite.com.br" value="{{ project.url if project else '' }}">
+
+            <div class="form-grid-2">
+              <div>
+                <label for="position">Ordem de exibição</label>
+                <input type="number" id="position" name="position" value="{{ project.position if project else 0 }}" min="0" max="999">
+                <small class="hint">Menor número aparece primeiro.</small>
+              </div>
+              <div class="check-col">
+                <label class="check"><input type="checkbox" name="featured" value="1" {{ 'checked' if project and project.featured else '' }}> <span>Marcar como destaque</span></label>
+                <label class="check"><input type="checkbox" name="published" value="1" {{ 'checked' if (not project) or (project and project.published) else '' }}> <span>Publicar no site</span></label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <header class="panel-head"><h2>Imagens</h2></header>
+
+            <label for="cover">Imagem de capa</label>
+            {% if project and project.cover_image %}
+            <div class="cover-preview"><img src="{{ project.cover_image }}" alt="Capa atual" id="coverPreviewImg"></div>
+            {% else %}
+            <div class="cover-preview cover-empty" id="coverPreviewBox">Nenhuma capa definida</div>
+            {% endif %}
+            <input type="file" id="cover" name="cover" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" class="file-input">
+            <small class="hint">PNG, JPG, WEBP, GIF ou SVG — até 8 MB. Proporção ideal 16:10.</small>
+
+            <hr class="sep">
+
+            <label for="gallery">Galeria de capturas de tela</label>
+            <input type="file" id="gallery" name="gallery" multiple accept="image/*" class="file-input">
+            <small class="hint">Selecione várias imagens de uma vez.</small>
+
+            {% if gallery %}
+            <div class="gallery-admin" id="galleryList">
+              {% for img in gallery %}
+              <div class="gal-item">
+                <img src="{{ img }}" alt="Captura do projeto" loading="lazy">
+                <label class="gal-remove"><input type="checkbox" name="remove_gallery" value="{{ img }}"> Remover</label>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </section>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit">{{ 'Salvar alterações' if project else 'Adicionar ao portfólio' }}</button>
+          <a class="btn btn-ghost btn-lg" href="{{ url_for('admin_projects') }}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

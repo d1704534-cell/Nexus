@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ brand }} — Criação de Sites e Desenvolvimento Web{% endblock %}
+{% block description %}Conheça os serviços da {{ brand }}: criação de sites profissionais, lojas virtuais, landing pages, sites institucionais, reformulação e otimização mobile.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="hero-bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="grid-lines"></div></div>
+  <div class="container">
+    <span class="eyebrow">Serviços</span>
+    <h1>Criação de sites e desenvolvimento web</h1>
+    <p>Soluções digitais sob medida para apresentar sua marca, gerar confiança e transformar visitantes em clientes.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="services-grid">
+      {% for sv in services %}
+      <article class="service-card reveal">
+        <div class="service-icon" aria-hidden="true">
+          {% if sv.icon == 'cart' %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>
+          {% elif sv.icon == 'target' %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+          {% elif sv.icon == 'building' %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg>
+          {% elif sv.icon == 'refresh' %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg>
+          {% elif sv.icon == 'mobile' %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          {% else %}
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          {% endif %}
+        </div>
+        <h3>{{ sv.title }}</h3>
+        <p>{{ sv.description }}</p>
+        {% if sv.price %}<div class="service-price">{{ sv.price }}</div>{% endif %}
+        <a class="service-link" href="{{ sv.title|wa }}" target="_blank" rel="noopener">Solicitar orçamento
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="section-more reveal">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('contact_page') }}">Pedir um orçamento personalizado</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
